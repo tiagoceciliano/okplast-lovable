@@ -19,17 +19,17 @@ export function RecessoTopBar() {
   if (!estado) return null;
 
   return (
-    <div className="w-full bg-primary text-primary-foreground">
-      <div className="container-custom flex items-center justify-center gap-2 py-1.5 text-center text-xs sm:text-sm">
-        <CalendarDays className="h-3.5 w-3.5 shrink-0 text-accent" aria-hidden="true" />
+    <div className="w-full bg-red-600 text-white">
+      <div className="container-custom flex items-center justify-center gap-2.5 py-2.5 text-center text-base leading-snug sm:py-3 sm:text-lg">
+        <CalendarDays className="h-5 w-5 shrink-0 sm:h-6 sm:w-6" aria-hidden="true" />
         <span>
           {estado === "antes" ? (
             <>
-              <strong className="font-semibold">Recesso de fim de ano:</strong> atendemos normalmente até 23/12 e voltamos em 04/01.
+              Recesso de 24/12 a 03/01. <strong className="font-bold">Peça seu orçamento até 23/12!</strong>
             </>
           ) : (
             <>
-              <strong className="font-semibold">Estamos em recesso de fim de ano.</strong> Voltamos em 04/01.
+              Estamos em recesso de fim de ano. <strong className="font-bold">Voltamos em 04/01.</strong>
             </>
           )}
         </span>
