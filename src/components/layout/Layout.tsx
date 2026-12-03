@@ -2,6 +2,7 @@ import { ReactNode, lazy, Suspense, useState } from "react";
 import { Header } from "./Header";
 import { AlertBanner } from "./AlertBanner";
 import { HolidayPopup } from "./HolidayPopup";
+import { RecessoTopBar } from "./RecessoTopBar";
 import { WhatsAppFloatingButton } from "./WhatsAppFloatingButton";
 import { useUTM } from "@/hooks/useUTM";
 import { usePageVisit } from "@/hooks/usePageVisit";
@@ -25,6 +26,7 @@ export function Layout({ children }: LayoutProps) {
 
   return (
     <div className={cn("flex min-h-screen flex-col", bannerVisible && "pb-14 sm:pb-12")}>
+      <RecessoTopBar />
       <Header />
       <main className="flex-1">{children}</main>
       <Suspense fallback={null}>

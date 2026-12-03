@@ -6,6 +6,8 @@ import { CalendarDays, X } from "lucide-react";
 const INICIO_RECESSO = new Date("2026-12-24T00:00:00-03:00").getTime();
 // Volta em 04/01/2027: a partir desse instante o pop-up deixa de aparecer
 const FIM_DO_AVISO = new Date("2027-01-04T00:00:00-03:00").getTime();
+// O pop-up só começa a aparecer uma semana antes do último dia de trabalho (16/12)
+const INICIO_POPUP = new Date("2026-12-16T00:00:00-03:00").getTime();
 
 // Guarda o dia (de Brasília) em que o visitante fechou o aviso: só reaparece em outro dia
 const STORAGE_KEY = "okplast-recesso-2026-visto-em";
@@ -29,7 +31,7 @@ export function HolidayPopup() {
 
   useEffect(() => {
     const agora = Date.now();
-    if (agora >= FIM_DO_AVISO || fechadoHoje()) return;
+    if (agora < INICIO_POPUP || agora >= FIM_DO_AVISO || fechadoHoje()) return;
     setEmRecesso(agora >= INICIO_RECESSO);
     const t = window.setTimeout(() => setOpen(true), OPEN_DELAY_MS);
     return () => window.clearTimeout(t);
