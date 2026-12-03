@@ -69,7 +69,7 @@ export function HolidayPopup() {
               <p className="mx-auto mb-2 inline-block rounded-full bg-gold px-3 py-1 text-xs font-bold uppercase tracking-[0.12em] text-gold-foreground shadow-md sm:text-sm">
                 {emRecesso ? "Estamos em" : "Em breve estaremos em"}
               </p>
-              <DialogPrimitive.Title className="text-3xl font-extrabold leading-tight sm:text-4xl">
+              <DialogPrimitive.Title className="text-balance text-3xl font-extrabold leading-tight sm:text-4xl">
                 Recesso de Fim de Ano
               </DialogPrimitive.Title>
               <p className="mt-3 inline-block rounded-full bg-white px-4 py-1.5 text-base font-bold text-primary shadow-md sm:text-lg">
