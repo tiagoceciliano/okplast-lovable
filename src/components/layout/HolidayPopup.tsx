@@ -1,18 +1,32 @@
 import { useEffect, useState } from "react";
 import { CalendarDays, X } from "lucide-react";
 
-// Aviso de recesso de fim de ano. Some sozinho a partir de 04/01/2027 (horário de Brasília).
-// Quem fecha no X não vê de novo (fica salvo no navegador).
-const STORAGE_KEY = "okplast-recesso-2026-fechado";
+// Aviso de recesso de fim de ano.
+// Antes do recesso mostra "Em breve"; durante, "Estamos em recesso".
+// Aparece no máximo uma vez por dia para cada visitante (dia de Brasília).
+// Some sozinho no dia da volta.
+const INICIO_RECESSO = new Date("2026-12-24T00:00:00-03:00");
 const FIM_DO_AVISO = new Date("2027-01-04T00:00:00-03:00");
+const PERIODO = "24/12 a 03/01";
+const ULTIMO_DIA = "23/12 (quarta)";
+const VOLTA = "04/01 (segunda)";
+
+const STORAGE_KEY = "okplast-recesso-2026-visto-em";
+
+function hojeBrasilia() {
+  return new Intl.DateTimeFormat("en-CA", { timeZone: "America/Sao_Paulo" }).format(new Date());
+}
 
 export function HolidayPopup() {
   const [open, setOpen] = useState(false);
+  const [emRecesso, setEmRecesso] = useState(false);
 
   useEffect(() => {
-    if (new Date() >= FIM_DO_AVISO) return;
+    const agora = new Date();
+    if (agora >= FIM_DO_AVISO) return;
+    setEmRecesso(agora >= INICIO_RECESSO);
     try {
-      if (localStorage.getItem(STORAGE_KEY) === "true") return;
+      if (localStorage.getItem(STORAGE_KEY) === hojeBrasilia()) return;
     } catch {
       // localStorage indisponível
     }
@@ -32,7 +46,7 @@ export function HolidayPopup() {
   const close = () => {
     setOpen(false);
     try {
-      localStorage.setItem(STORAGE_KEY, "true");
+      localStorage.setItem(STORAGE_KEY, hojeBrasilia());
     } catch {
       // ignore
     }
@@ -65,22 +79,29 @@ export function HolidayPopup() {
           <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-white/15">
             <CalendarDays className="h-6 w-6" aria-hidden="true" />
           </div>
-          <h2 id="recesso-titulo" className="text-2xl font-bold uppercase tracking-wide">
+          <span className="inline-block rounded-full bg-gold px-3 py-0.5 text-xs font-bold uppercase tracking-wider text-gold-foreground">
+            {emRecesso ? "Estamos em recesso" : "Em breve"}
+          </span>
+          <h2 id="recesso-titulo" className="mt-2 text-2xl font-bold uppercase tracking-wide">
             Recesso de fim de ano
           </h2>
-          <p className="mt-1 text-base font-medium text-white/90">24/12 a 03/01</p>
+          <p className="mt-1 text-base font-medium text-white/90">de {PERIODO}</p>
         </div>
 
         <div className="space-y-3 px-6 py-5">
-          <div className="flex items-center justify-between rounded-lg bg-muted px-4 py-3">
-            <span className="text-sm text-muted-foreground">Último dia de atendimento</span>
-            <span className="font-bold text-foreground">23/12 (quarta)</span>
-          </div>
-          <div className="flex items-center justify-between rounded-lg bg-secondary px-4 py-3">
+          {!emRecesso && (
+            <div className="flex items-center justify-between gap-3 rounded-lg bg-muted px-4 py-3">
+              <span className="text-sm text-muted-foreground">Atendemos normalmente até</span>
+              <span className="whitespace-nowrap font-bold text-foreground">{ULTIMO_DIA}</span>
+            </div>
+          )}
+          <div className="flex items-center justify-between gap-3 rounded-lg bg-secondary px-4 py-3">
             <span className="text-sm text-muted-foreground">Voltamos em</span>
-            <span className="font-bold text-accent">04/01 (segunda)</span>
+            <span className="whitespace-nowrap font-bold text-accent">{VOLTA}</span>
           </div>
-          <p className="pt-1 text-center text-sm text-muted-foreground">Boas festas! 🎄</p>
+          <p className="pt-1 text-center text-sm text-muted-foreground">
+            Mensagens recebidas no recesso serão respondidas na volta. Boas festas! 🎄
+          </p>
           <button
             type="button"
             onClick={close}
