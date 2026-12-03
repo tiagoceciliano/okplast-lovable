@@ -1,9 +1,9 @@
 import { useEffect, useState } from "react";
 import { CalendarDays, X } from "lucide-react";
 
-// Aviso de férias coletivas. Some sozinho a partir de 04/01/2027 (horário de Brasília).
+// Aviso de recesso de fim de ano. Some sozinho a partir de 04/01/2027 (horário de Brasília).
 // Quem fecha no X não vê de novo (fica salvo no navegador).
-const STORAGE_KEY = "okplast-ferias-coletivas-2026-fechado";
+const STORAGE_KEY = "okplast-recesso-2026-fechado";
 const FIM_DO_AVISO = new Date("2027-01-04T00:00:00-03:00");
 
 export function HolidayPopup() {
@@ -48,7 +48,7 @@ export function HolidayPopup() {
       <div
         role="dialog"
         aria-modal="true"
-        aria-labelledby="ferias-titulo"
+        aria-labelledby="recesso-titulo"
         className="relative w-full max-w-md overflow-hidden rounded-2xl bg-white shadow-2xl animate-slide-up"
         onClick={(e) => e.stopPropagation()}
       >
@@ -65,8 +65,8 @@ export function HolidayPopup() {
           <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-white/15">
             <CalendarDays className="h-6 w-6" aria-hidden="true" />
           </div>
-          <h2 id="ferias-titulo" className="text-2xl font-bold uppercase tracking-wide">
-            Férias coletivas
+          <h2 id="recesso-titulo" className="text-2xl font-bold uppercase tracking-wide">
+            Recesso de fim de ano
           </h2>
           <p className="mt-1 text-base font-medium text-white/90">24/12 a 03/01</p>
         </div>
