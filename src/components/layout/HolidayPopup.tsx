@@ -1,0 +1,95 @@
+import { useEffect, useState } from "react";
+import { CalendarDays, X } from "lucide-react";
+
+// Aviso de férias coletivas. Some sozinho a partir de 04/01/2027 (horário de Brasília).
+// Quem fecha no X não vê de novo (fica salvo no navegador).
+const STORAGE_KEY = "okplast-ferias-coletivas-2026-fechado";
+const FIM_DO_AVISO = new Date("2027-01-04T00:00:00-03:00");
+
+export function HolidayPopup() {
+  const [open, setOpen] = useState(false);
+
+  useEffect(() => {
+    if (new Date() >= FIM_DO_AVISO) return;
+    try {
+      if (localStorage.getItem(STORAGE_KEY) === "true") return;
+    } catch {
+      // localStorage indisponível
+    }
+    const t = setTimeout(() => setOpen(true), 600);
+    return () => clearTimeout(t);
+  }, []);
+
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") close();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open]);
+
+  const close = () => {
+    setOpen(false);
+    try {
+      localStorage.setItem(STORAGE_KEY, "true");
+    } catch {
+      // ignore
+    }
+  };
+
+  if (!open) return null;
+
+  return (
+    <div
+      className="fixed inset-0 z-[60] flex items-center justify-center bg-black/55 p-4 animate-in fade-in duration-200"
+      onClick={close}
+    >
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="ferias-titulo"
+        className="relative w-full max-w-md overflow-hidden rounded-2xl bg-white shadow-2xl animate-slide-up"
+        onClick={(e) => e.stopPropagation()}
+      >
+        <button
+          type="button"
+          onClick={close}
+          aria-label="Fechar aviso"
+          className="absolute right-3 top-3 z-10 rounded-full bg-white/15 p-1.5 text-white transition-colors hover:bg-white/30"
+        >
+          <X className="h-5 w-5" />
+        </button>
+
+        <div className="gradient-primary px-6 pb-6 pt-8 text-center text-white">
+          <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-white/15">
+            <CalendarDays className="h-6 w-6" aria-hidden="true" />
+          </div>
+          <h2 id="ferias-titulo" className="text-2xl font-bold uppercase tracking-wide">
+            Férias coletivas
+          </h2>
+          <p className="mt-1 text-base font-medium text-white/90">24/12 a 03/01</p>
+        </div>
+
+        <div className="space-y-3 px-6 py-5">
+          <div className="flex items-center justify-between rounded-lg bg-muted px-4 py-3">
+            <span className="text-sm text-muted-foreground">Último dia de atendimento</span>
+            <span className="font-bold text-foreground">23/12 (quarta)</span>
+          </div>
+          <div className="flex items-center justify-between rounded-lg bg-secondary px-4 py-3">
+            <span className="text-sm text-muted-foreground">Voltamos em</span>
+            <span className="font-bold text-accent">04/01 (segunda)</span>
+          </div>
+          <p className="pt-1 text-center text-sm text-muted-foreground">Boas festas! 🎄</p>
+          <button
+            type="button"
+            onClick={close}
+            className="w-full rounded-lg bg-primary py-2.5 font-semibold text-primary-foreground transition-colors hover:bg-primary/90"
+          >
+            Entendi
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+}

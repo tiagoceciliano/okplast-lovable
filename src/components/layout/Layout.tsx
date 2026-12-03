@@ -1,6 +1,7 @@
 import { ReactNode, lazy, Suspense, useState } from "react";
 import { Header } from "./Header";
 import { AlertBanner } from "./AlertBanner";
+import { HolidayPopup } from "./HolidayPopup";
 import { WhatsAppFloatingButton } from "./WhatsAppFloatingButton";
 import { useUTM } from "@/hooks/useUTM";
 import { usePageVisit } from "@/hooks/usePageVisit";
@@ -33,6 +34,7 @@ export function Layout({ children }: LayoutProps) {
           e eliminar o CLS causado pela montagem tardia do container fixo. */}
       <WhatsAppFloatingButton bannerVisible={bannerVisible} />
       <AlertBanner onVisibilityChange={setBannerVisible} />
+      <HolidayPopup />
     </div>
   );
 }
