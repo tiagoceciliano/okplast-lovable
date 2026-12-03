@@ -19,7 +19,7 @@ export function RecessoTopBar() {
   if (!estado) return null;
 
   return (
-    <div className="w-full bg-red-600 text-white">
+    <div className="w-full bg-red-100 text-red-700">
       <div className="container-custom flex items-center justify-center gap-2.5 py-2.5 text-center text-base leading-snug sm:py-3 sm:text-lg">
         <CalendarDays className="h-5 w-5 shrink-0 sm:h-6 sm:w-6" aria-hidden="true" />
         <span>
